@@ -1,0 +1,34 @@
+.legacyMenu { display: contents; }
+
+.clear .menuArea {position:relative;}
+.clear :global(.menu-toggle) {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  color: var(--ink);
+  filter: drop-shadow(0 1px 4px #060713);
+}
+.clear :global(.menu-toggle:hover),
+.clear :global(.menu-toggle[aria-expanded="true"]) { color: var(--exp-accent); }
+
+.menuIcons { display: grid; }
+.menuIcons svg {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(.8);
+}
+:global(.menu-toggle[aria-expanded="false"]) .menuIcons svg:first-child,
+:global(.menu-toggle[aria-expanded="true"]) .menuIcons svg:last-child {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menuIcons svg {
+    transition:
+      opacity 340ms ease-in-out,
+      transform 340ms ease-in-out;
+  }
+}
